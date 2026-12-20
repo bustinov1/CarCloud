@@ -12,10 +12,20 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
 )
 
 # Коригування адреси PostgreSQL
+# Налаштування драйвера PostgreSQL
 if app.config["SQLALCHEMY_DATABASE_URI"].startswith("postgres://"):
-    app.config["SQLALCHEMY_DATABASE_URI"] = app.config[
-        "SQLALCHEMY_DATABASE_URI"
-    ].replace("postgres://", "postgresql://", 1)
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        app.config["SQLALCHEMY_DATABASE_URI"].replace(
+            "postgres://", "postgresql+psycopg2://", 1
+        )
+    )
+
+elif app.config["SQLALCHEMY_DATABASE_URI"].startswith("postgresql://"):
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        app.config["SQLALCHEMY_DATABASE_URI"].replace(
+            "postgresql://", "postgresql+psycopg2://", 1
+        )
+    )
 
 db = SQLAlchemy(app)
 
